@@ -1,0 +1,53 @@
+services:
+  # ── База данных ──────────────────────────────────────────
+  postgres:
+    image: postgres:16-alpine
+    container_name: energo-postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: energosetidb
+      POSTGRES_USER: energo
+      POSTGRES_PASSWORD: energopass
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U energo -d energosetidb"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  # ── Backend (Java Spring + Gradle) ────────────────────────
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: energo-backend
+    restart: unless-stopped
+    ports:
+      - "8080:8080"
+    depends_on:
+      postgres:
+        condition: service_healthy
+    environment:
+      SPRING_DATASOURCE_URL: jdbc:postgresql://postgres:5432/energosetidb
+      SPRING_DATASOURCE_USERNAME: energo
+      SPRING_DATASOURCE_PASSWORD: energopass
+      SPRING_JPA_HIBERNATE_DDL_AUTO: update
+
+  # ── Frontend (React) ──────────────────────────────────────
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: energo-frontend
+    restart: unless-stopped
+    ports:
+      - "3000:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+    driver: local

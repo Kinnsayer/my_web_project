@@ -1,0 +1,115 @@
+.wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+/* ── Header ─────────────────────────────────────────────── */
+
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: var(--color-surface);
+    border-bottom: 1px solid var(--color-border);
+    backdrop-filter: blur(8px);
+}
+
+.headerInner {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 24px;
+    height: 64px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+.logo {
+    font-size: 1.4rem;
+    font-weight: 700;
+    color: var(--color-text);
+    text-decoration: none;
+    letter-spacing: -0.02em;
+}
+
+.logo:hover {
+    color: var(--color-accent);
+}
+
+/* ── Navigation ─────────────────────────────────────────── */
+
+.nav {
+    display: flex;
+    gap: 4px;
+}
+
+.navLink,
+.navLinkActive {
+    padding: 8px 16px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-size: 0.925rem;
+    font-weight: 500;
+    transition:
+        background 0.15s,
+        color 0.15s;
+}
+
+.navLink {
+    color: var(--color-text-secondary);
+}
+
+.navLink:hover {
+    background: var(--color-hover);
+    color: var(--color-text);
+}
+
+.navLinkActive {
+    background: var(--color-accent);
+    color: #fff;
+}
+
+/* ── Main ───────────────────────────────────────────────── */
+
+.main {
+    flex: 1;
+    max-width: 1280px;
+    width: 100%;
+    margin: 0 auto;
+    padding: 32px 24px 64px;
+}
+
+/* ── Footer ─────────────────────────────────────────────── */
+
+.footer {
+    border-top: 1px solid var(--color-border);
+    padding: 20px 24px;
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.85rem;
+    color: var(--color-text-secondary);
+}
+
+.floatingPhone {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    z-index: 300;
+    background: var(--color-accent);
+    color: #fff;
+    padding: 12px 20px;
+    border-radius: 30px;
+    font-size: 0.95rem;
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: 0 4px 16px rgba(37, 99, 235, 0.35);
+    transition:
+        transform 0.15s,
+        box-shadow 0.15s;
+}
+
+.floatingPhone:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 24px rgba(37, 99, 235, 0.45);
+}

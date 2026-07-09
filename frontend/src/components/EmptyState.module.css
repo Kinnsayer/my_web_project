@@ -1,0 +1,42 @@
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 0;
+  text-align: center;
+}
+
+.icon {
+  font-size: 2.5rem;
+  margin-bottom: 12px;
+}
+
+.wrapper h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--color-text);
+}
+
+.wrapper p {
+  margin-top: 6px;
+  font-size: 0.875rem;
+  color: var(--color-text-secondary);
+  max-width: 320px;
+}
+
+.action {
+  display: inline-block;
+  margin-top: 20px;
+  padding: 10px 24px;
+  background: var(--color-accent);
+  color: #fff;
+  border-radius: var(--radius-md);
+  text-decoration: none;
+  font-weight: 600;
+  font-size: 0.9rem;
+}
+
+.action:hover {
+  background: var(--color-accent-hover);
+}

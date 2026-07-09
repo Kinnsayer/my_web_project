@@ -1,0 +1,16 @@
+import { Link } from 'react-router-dom';
+import styles from './NotFound.module.css';
+
+function NotFound() {
+  return (
+    <div className={styles.wrapper}>
+      <h1 className={styles.code}>404</h1>
+      <p className={styles.message}>Страница не найдена</p>
+      <Link to="/" className={styles.link}>
+        Вернуться на главную
+      </Link>
+    </div>
+  );
+}
+
+export default NotFound;
